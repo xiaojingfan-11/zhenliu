@@ -1,0 +1,32 @@
+# Local login/session state. Never commit.
+data/browser-profile/
+browser-profile
+
+# Collected media, analyses, drafts, exports, models and runtime ledgers.
+data/collection/
+data/exports/
+data/knowledge/
+data/libraries/
+data/models/
+data/runtime/
+data/内容资产/
+models
+runtime/
+
+# Local dependencies and caches.
+node_modules
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+.coverage
+
+# Large local installers and generated browser metadata.
+tools/*.dmg
+tools/*.tar.gz
+browser-companion/_metadata/
+
+# Temporary downloads and logs.
+*.log
+*.tmp
+ShortVideoWorkbench/

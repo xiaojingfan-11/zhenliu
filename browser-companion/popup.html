@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>采集到工作台</title>
+    <style>
+      body { width: 250px; margin: 0; padding: 14px; color: #172033; font: 13px/1.45 system-ui, "Microsoft YaHei UI", sans-serif; }
+      h1 { margin: 0 0 8px; font-size: 15px; }
+      p { margin: 0 0 12px; color: #4b5568; }
+      button { width: 100%; margin: 5px 0; padding: 9px 8px; border: 0; border-radius: 6px; color: #fff; background: #1f6feb; cursor: pointer; font: inherit; }
+      button.secondary { background: #5e6472; }
+      button:disabled { cursor: wait; opacity: .65; }
+      #status { min-height: 34px; margin-top: 9px; color: #4b5568; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>采集到工作台</h1>
+    <p>只在你点击后读取当前页链接、标题和有限可见文字；不读取 Cookie 或密码。若平台把画面和声音分开，Chrome 会分别下载并由工作台自动合并。</p>
+    <button id="capture-video">采集当前视频</button>
+    <button id="capture-creator" class="secondary">采集当前博主</button>
+    <button id="check-login" class="secondary">检测当前登录状态</button>
+    <div id="status">请在抖音或小红书页面点击。</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

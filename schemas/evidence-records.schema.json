@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/evidence-records.schema.json",
+  "title": "Evidence record definitions",
+  "$defs": {
+    "time_range": {
+      "type": "object",
+      "required": ["start_ms", "end_ms"],
+      "properties": {
+        "start_ms": {"type": "integer", "minimum": 0},
+        "end_ms": {"type": "integer", "exclusiveMinimum": 0}
+      }
+    },
+    "comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comment_id", "text", "like_count", "collected_at"],
+      "properties": {
+        "comment_id": {"type": "string", "minLength": 1},
+        "parent_comment_id": {"type": ["string", "null"]},
+        "text": {"type": "string"},
+        "like_count": {"type": ["integer", "null"], "minimum": 0},
+        "reply_count": {"type": ["integer", "null"], "minimum": 0},
+        "anonymous_author_key": {"type": ["string", "null"]},
+        "is_creator_reply": {"type": ["boolean", "null"]},
+        "is_pinned": {"type": ["boolean", "null"]},
+        "published_at": {"type": ["string", "null"], "format": "date-time"},
+        "collected_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "word": {
+      "allOf": [
+        {"$ref": "#/$defs/time_range"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start_ms", "end_ms", "text", "confidence", "needs_review"],
+          "properties": {
+            "start_ms": {"type": "integer", "minimum": 0},
+            "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+            "text": {"type": "string", "minLength": 1},
+            "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "needs_review": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "segment": {
+      "allOf": [
+        {"$ref": "#/$defs/time_range"},
+        {
+          "type": "object",
+          "required": ["start_ms", "end_ms", "text"],
+          "properties": {
+            "start_ms": {"type": "integer", "minimum": 0},
+            "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+            "text": {"type": "string"},
+            "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+            "needs_review": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "scene": {
+      "allOf": [
+        {"$ref": "#/$defs/time_range"},
+        {
+          "type": "object",
+          "required": ["start_ms", "end_ms", "scene_type"],
+          "properties": {
+            "start_ms": {"type": "integer", "minimum": 0},
+            "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+            "scene_type": {"enum": ["main_camera", "case_demo", "image", "screen", "other"]},
+            "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+          }
+        }
+      ]
+    },
+    "visual_insert": {
+      "allOf": [
+        {"$ref": "#/$defs/time_range"},
+        {
+          "type": "object",
+          "required": ["start_ms", "end_ms", "insert_type", "narrative_function"],
+          "properties": {
+            "start_ms": {"type": "integer", "minimum": 0},
+            "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+            "insert_type": {"type": "string"},
+            "narrative_function": {"type": "string"},
+            "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+          }
+        }
+      ]
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timestamp_ms", "role", "asset_path", "visual_description"],
+      "properties": {
+        "timestamp_ms": {"type": "integer", "minimum": 0},
+        "role": {"enum": ["hook_dense", "scene_representative", "insert_start", "insert_mid", "insert_end"]},
+        "asset_path": {"type": ["string", "null"]},
+        "visual_description": {"type": "string"}
+      }
+    }
+  }
+}

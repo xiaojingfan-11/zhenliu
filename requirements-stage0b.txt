@@ -1,0 +1,3 @@
+# Project-local runtime dependencies. Start.command installs these into
+# runtime/venv on first launch.
+scenedetect==0.7.1

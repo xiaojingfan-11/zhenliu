@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Short Video Workbench Capture",
+  "version": "0.5.19",
+  "description": "Explicit-click capture of the current Douyin or Xiaohongshu page into the local workbench.",
+  "permissions": ["activeTab", "tabs", "scripting", "downloads", "webRequest", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*",
+    "https://*.douyinvod.com/*",
+    "https://*/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "douyin_media_context",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_title": "采集到短视频工作台",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://douyin.com/*",
+        "https://*.douyin.com/*",
+        "https://iesdouyin.com/*",
+        "https://*.iesdouyin.com/*",
+        "https://xiaohongshu.com/*",
+        "https://*.xiaohongshu.com/*",
+        "https://xhslink.com/*",
+        "https://*.xhslink.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

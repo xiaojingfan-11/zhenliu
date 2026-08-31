@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/analysis.schema.json",
+  "title": "Evidence-backed single-video analysis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "project_id",
+    "source_ref",
+    "evidence_status",
+    "content_thesis",
+    "target_audience",
+    "hook_0_3s",
+    "structure",
+    "visual_insert_summary",
+    "scene_stats",
+    "comment_signals",
+    "limitations",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "analysis_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "source_ref": {"$ref": "#/$defs/source_ref"},
+    "evidence_status": {
+      "enum": ["complete", "partial", "insufficient", "synthetic_fixture"]
+    },
+    "content_thesis": {"type": "string"},
+    "target_audience": {"type": "string"},
+    "hook_0_3s": {
+      "type": "object",
+      "required": ["transcript", "hook_type", "function", "evidence"],
+      "properties": {
+        "transcript": {"type": "string"},
+        "hook_type": {"type": "string"},
+        "function": {"type": "string"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence_ref"}}
+      }
+    },
+    "structure": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["start_ms", "end_ms", "function"],
+        "properties": {
+          "start_ms": {"type": "integer", "minimum": 0},
+          "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+          "function": {"type": "string"}
+        }
+      }
+    },
+    "visual_insert_summary": {"type": "array", "items": {"type": "object"}},
+    "scene_stats": {
+      "type": "object",
+      "required": ["scene_count", "average_scene_duration_ms"],
+      "properties": {
+        "scene_count": {"type": "integer", "minimum": 0},
+        "average_scene_duration_ms": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "comment_signals": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "provenance": {
+      "type": "object",
+      "required": ["generator", "skill_version"],
+      "properties": {
+        "generator": {"type": "string"},
+        "skill_version": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "creator_id", "content_id"],
+      "properties": {
+        "platform": {"enum": ["douyin", "xiaohongshu", "local_fixture"]},
+        "creator_id": {"type": "string"},
+        "content_id": {"type": "string"}
+      }
+    },
+    "evidence_ref": {
+      "type": "object",
+      "required": ["content_id", "start_ms", "end_ms", "evidence_types"],
+      "properties": {
+        "content_id": {"type": "string"},
+        "start_ms": {"type": "integer", "minimum": 0},
+        "end_ms": {"type": "integer", "exclusiveMinimum": 0},
+        "evidence_types": {
+          "type": "array",
+          "items": {"enum": ["transcript", "keyframe", "scene", "visual_insert", "comment", "metric"]}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/playbook.schema.json",
+  "title": "Creator or project playbook",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "playbook_id",
+    "scope",
+    "project_id",
+    "sample_window",
+    "sample_count",
+    "methods",
+    "limitations",
+    "review_status",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "playbook_id": {"type": "string", "minLength": 1},
+    "scope": {"enum": ["creator", "project"]},
+    "project_id": {"type": "string", "minLength": 1},
+    "platform": {"type": ["string", "null"]},
+    "creator_id": {"type": ["string", "null"]},
+    "sample_window": {
+      "type": "object",
+      "required": ["start", "end", "selection_rule"],
+      "properties": {
+        "start": {"type": ["string", "null"], "format": "date-time"},
+        "end": {"type": ["string", "null"], "format": "date-time"},
+        "selection_rule": {"type": "string"}
+      }
+    },
+    "sample_count": {"type": "integer", "minimum": 1},
+    "methods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "method_id",
+          "name",
+          "supporting_video_count",
+          "supporting_value_cards",
+          "applicable_conditions",
+          "failure_conditions",
+          "maturity_level"
+        ],
+        "properties": {
+          "method_id": {"type": "string"},
+          "name": {"type": "string"},
+          "supporting_video_count": {"type": "integer", "minimum": 1},
+          "supporting_value_cards": {"type": "array", "items": {"type": "string"}},
+          "applicable_conditions": {"type": "array", "items": {"type": "string"}},
+          "failure_conditions": {"type": "array", "items": {"type": "string"}},
+          "maturity_level": {"type": "string"}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"enum": ["candidate", "approved", "rejected"]},
+    "version": {"type": "integer", "minimum": 1}
+  }
+}

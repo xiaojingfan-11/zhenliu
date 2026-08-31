@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/source.schema.json",
+  "title": "Normalized short-video source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "platform",
+    "content_id",
+    "creator_id",
+    "source_url",
+    "title",
+    "published_at",
+    "collected_at",
+    "metrics_snapshot",
+    "collection",
+    "media"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "platform": {"enum": ["douyin", "xiaohongshu", "local_fixture"]},
+    "content_id": {"type": "string", "minLength": 1},
+    "creator_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "canonical_url": {"type": ["string", "null"], "format": "uri"},
+    "title": {"type": "string"},
+    "description": {"type": ["string", "null"]},
+    "published_at": {"type": ["string", "null"], "format": "date-time"},
+    "collected_at": {"type": "string", "format": "date-time"},
+    "metrics_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["view_count", "like_count", "comment_count", "collect_count", "share_count"],
+      "properties": {
+        "view_count": {"type": ["integer", "null"], "minimum": 0},
+        "like_count": {"type": ["integer", "null"], "minimum": 0},
+        "comment_count": {"type": ["integer", "null"], "minimum": 0},
+        "collect_count": {"type": ["integer", "null"], "minimum": 0},
+        "share_count": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["access_mode", "comment_collected_count", "comment_truncated"],
+      "properties": {
+        "access_mode": {
+          "enum": ["browser_managed_manual_login", "public_no_login", "synthetic_fixture"]
+        },
+        "comment_collected_count": {"type": "integer", "minimum": 0},
+        "comment_truncated": {"type": "boolean"}
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration_ms", "original_status"],
+      "properties": {
+        "duration_ms": {"type": "integer", "exclusiveMinimum": 0},
+        "original_status": {"enum": ["retained", "not_collected", "synthetic_fixture"]},
+        "sha256": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

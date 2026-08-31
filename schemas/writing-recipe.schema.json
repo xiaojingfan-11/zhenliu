@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/writing-recipe.schema.json",
+  "title": "On-demand original writing recipe",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "recipe_id",
+    "project_id",
+    "mode",
+    "writing_brief",
+    "primary_structure",
+    "supporting_value_cards",
+    "fact_boundary",
+    "provenance_without_source_phrases"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "recipe_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["draft-from-anchor", "draft-from-project-method"]},
+    "anchor_selection": {"type": ["object", "null"]},
+    "writing_brief": {"type": "object"},
+    "primary_structure": {
+      "type": "object",
+      "required": ["source_type", "source_id", "role"],
+      "properties": {
+        "source_type": {"enum": ["structure_card", "creator_playbook", "project_playbook"]},
+        "source_id": {"type": "string"},
+        "role": {"const": "primary"}
+      }
+    },
+    "supporting_value_cards": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["value_card_id", "role"],
+        "properties": {
+          "value_card_id": {"type": "string"},
+          "role": {"enum": ["hook", "evidence", "visual", "pacing", "cta"]}
+        }
+      }
+    },
+    "fact_boundary": {"type": "object"},
+    "provenance_without_source_phrases": {"const": true}
+  }
+}
